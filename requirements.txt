@@ -1,0 +1,24 @@
+# TierLLM requirements
+# See SETUP.md for install instructions — do NOT just pip install -r requirements.txt
+# llama-cpp-python requires a special install command depending on your OS and GPU
+
+# Core
+psutil>=5.9.0
+
+# Inference backend
+# CPU-only (Windows/Linux/Mac):
+#   pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+# NVIDIA GPU:
+#   CMAKE_ARGS="-DLLAMA_CUBLAS=on" pip install llama-cpp-python
+# Apple Silicon:
+#   CMAKE_ARGS="-DLLAMA_METAL=on" pip install llama-cpp-python
+# Windows pre-built wheel (if above fails):
+#   Download from https://github.com/abetlen/llama-cpp-python/releases
+#   pip install llama_cpp_python-0.3.15-cp312-cp312-win_amd64.whl
+llama-cpp-python>=0.3.15
+
+# Model download
+huggingface-hub>=1.0.0
+
+# Optional: GPU detection (only needed if you have NVIDIA GPU)
+# pynvml>=11.0.0
